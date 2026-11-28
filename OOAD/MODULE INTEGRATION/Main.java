@@ -400,7 +400,7 @@ public class Main extends Application {
         saveUsersToFile();
 
         showPopup(
-            "Registration Successful", "Save Your Login Credentials", selectedProfileType + " Account created and saved to applebank.txt!\n\n" +"Account Number: " + generatedAccNum + "\n" +
+            "Registration Successful", "Save Your Login Credentials", selectedProfileType + " Account created and saved to applebank.\n\n" +"Account Number: " + generatedAccNum + "\n" +
             "Password: " + generatedPassword);
 
         closeCurrentStage(event);
