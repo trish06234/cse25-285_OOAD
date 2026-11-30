@@ -87,7 +87,8 @@ public class BankController {
                     }
 
                     UserAccount user = new UserAccount(
-                        accNum, pass, id, name, dateOfBirth, address, email, postal, income, employment, accType, phone, creationDate, balance, history
+                        accNum, pass, id, name, dateOfBirth, address, email, postal, 
+                        income, employment, accType, phone, creationDate, balance, history
                     );
                     registeredUsers.put(accNum, user);
                 }
@@ -105,8 +106,22 @@ public class BankController {
             String joinedHistory =
                     String.join(";;", user.getTransactionHistory());
 
-            String line = String.join("|",user.getAccountNumber(),user.getPassword(),user.getIdNumber(),user.getFullName(),user.getDateOfBirth(),user.getAddress(),
-                                      user.getEmail(),user.getPostal(),user.getIncome(),user.getEmployment(),user.getAccountType(),user.getPhone(),user.getCreationDate(),String.valueOf(user.getBalance()),joinedHistory
+            String line = String.join("|",
+                    user.getAccountNumber(),
+                    user.getPassword(),
+                    user.getIdNumber(),
+                    user.getFullName(),
+                    user.getDateOfBirth(),
+                    user.getAddress(),
+                    user.getEmail(),
+                    user.getPostal(),
+                    user.getIncome(),
+                    user.getEmployment(),
+                    user.getAccountType(),
+                    user.getPhone(),
+                    user.getCreationDate(),
+                    String.valueOf(user.getBalance()),
+                    joinedHistory
             );
 
             writer.write(line);
@@ -229,39 +244,17 @@ public class BankController {
         }
     }
 
-    @FXML public void openDeposit(ActionEvent e) { 
-        openStage("deposit.fxml", "Deposit Funds"); 
-    }
-    @FXML public void openWithdraw(ActionEvent e) { 
-        openStage("withdraw.fxml", "Withdraw Funds");
-    }
-    @FXML public void openViewBalance(ActionEvent e) { 
-        openStage("view_balance.fxml", "Balance Inquiry"); 
-    }
-    @FXML public void openViewAccountDetails(ActionEvent e) { 
-        openStage("view_account_details.fxml", "Account Details"); 
-    }
-    @FXML public void openViewHistory(ActionEvent e) {
-        openStage("view_history.fxml", "Transaction History");
-    }
+    @FXML public void openDeposit(ActionEvent e) { openStage("deposit.fxml", "Deposit Funds"); }
+    @FXML public void openWithdraw(ActionEvent e) { openStage("withdraw.fxml", "Withdraw Funds"); }
+    @FXML public void openViewBalance(ActionEvent e) { openStage("view_balance.fxml", "Balance Inquiry"); }
+    @FXML public void openViewAccountDetails(ActionEvent e) { openStage("view_account_details.fxml", "Account Details"); }
+    @FXML public void openViewHistory(ActionEvent e) { openStage("view_history.fxml", "Transaction History"); }
    
-    @FXML public void logoutAction(ActionEvent e) { 
-        currentLoggedInUser = ""; closeStage(e); 
-        openStage("login_view.fxml", "Home"); 
-    }
-    @FXML public void cancelAction(ActionEvent e) { 
-        closeStage(e); openStage("login_view.fxml", "Home");
-    }
-    @FXML public void cancelTransaction(ActionEvent e) { 
-        closeStage(e); 
-}
-    @FXML public void closeAction(ActionEvent e) { 
-        closeStage(e); 
-    }
-    @FXML public void resetAction(ActionEvent e) {
-        if (accountNumberField != null) accountNumberField.clear(); 
-        if (passwordField != null) passwordField.clear(); 
-    }
+    @FXML public void logoutAction(ActionEvent e) { currentLoggedInUser = ""; closeStage(e); openStage("login_view.fxml", "Home"); }
+    @FXML public void cancelAction(ActionEvent e) { closeStage(e); openStage("login_view.fxml", "Home"); }
+    @FXML public void cancelTransaction(ActionEvent e) { closeStage(e); }
+    @FXML public void closeAction(ActionEvent e) { closeStage(e); }
+    @FXML public void resetAction(ActionEvent e) { if (accountNumberField != null) accountNumberField.clear(); if (passwordField != null) passwordField.clear(); }
 
    private void openStage(String fxmlFile, String title) {
     try {
@@ -307,12 +300,18 @@ public class BankController {
                 detailPhoneLabel.setText("Cellphone Number: " + user.getPhone());
         }
 
-        if (fxmlFile.equals("view_balance.fxml") && user != null && balanceDisplayLabel != null) {
+        if (fxmlFile.equals("view_balance.fxml")
+                && user != null
+                && balanceDisplayLabel != null) {
 
-            balanceDisplayLabel.setText( String.format("Current Balance: P %,.2f", user.getBalance()));
+            balanceDisplayLabel.setText(
+                    String.format("Current Balance: P %,.2f",
+                            user.getBalance()));
         }
 
-        if (fxmlFile.equals("view_history.fxml") && user != null && historyTextArea != null) {
+        if (fxmlFile.equals("view_history.fxml")
+                && user != null
+                && historyTextArea != null) {
 
             StringBuilder sb = new StringBuilder();
 
