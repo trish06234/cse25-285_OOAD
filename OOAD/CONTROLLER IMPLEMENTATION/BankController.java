@@ -1,3 +1,5 @@
+package com.example.applebanksystem;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -19,19 +21,19 @@ public class BankController {
 
     private static final String DATA_FILE = "applebank.txt";
     private static final SecureRandom random = new SecureRandom();
-    
+
     private static final Map<String, UserAccount> registeredUsers = new HashMap<>();
     private static String currentLoggedInUser = "";
 
     @FXML private TextField accountNumberField;
     @FXML private TextField passwordField;
-    
+
     @FXML private TextField regIdField;
     @FXML private TextField regNameField;
     @FXML private TextField regDobField;
     @FXML private TextField regAddressField;
     @FXML private TextField regEmailField;
-   
+
     @FXML private TextField regPostalField;
     @FXML private TextField regIncomeField;
     @FXML private TextField regEmploymentField;
@@ -43,7 +45,7 @@ public class BankController {
     @FXML private Label detailDobLabel;
     @FXML private Label detailAddressLabel;
     @FXML private Label detailEmailLabel;
-   
+
     @FXML private Label detailPostalLabel;
     @FXML private Label detailIncomeLabel;
     @FXML private Label detailEmploymentLabel;
@@ -87,8 +89,8 @@ public class BankController {
                     }
 
                     UserAccount user = new UserAccount(
-                        accNum, pass, id, name, dateOfBirth, address, email, postal, 
-                        income, employment, accType, phone, creationDate, balance, history
+                            accNum, pass, id, name, dateOfBirth, address, email, postal,
+                            income, employment, accType, phone, creationDate, balance, history
                     );
                     registeredUsers.put(accNum, user);
                 }
@@ -98,40 +100,40 @@ public class BankController {
         }
     }
 
-  public static void saveUsersToFile() {
-    try (BufferedWriter writer = new BufferedWriter(new FileWriter(DATA_FILE))) {
+    public static void saveUsersToFile() {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(DATA_FILE))) {
 
-        for (UserAccount user : registeredUsers.values()) {
+            for (UserAccount user : registeredUsers.values()) {
 
-            String joinedHistory =
-                    String.join(";;", user.getTransactionHistory());
+                String joinedHistory =
+                        String.join(";;", user.getTransactionHistory());
 
-            String line = String.join("|",
-                    user.getAccountNumber(),
-                    user.getPassword(),
-                    user.getIdNumber(),
-                    user.getFullName(),
-                    user.getDateOfBirth(),
-                    user.getAddress(),
-                    user.getEmail(),
-                    user.getPostal(),
-                    user.getIncome(),
-                    user.getEmployment(),
-                    user.getAccountType(),
-                    user.getPhone(),
-                    user.getCreationDate(),
-                    String.valueOf(user.getBalance()),
-                    joinedHistory
-            );
+                String line = String.join("|",
+                        user.getAccountNumber(),
+                        user.getPassword(),
+                        user.getIdNumber(),
+                        user.getFullName(),
+                        user.getDateOfBirth(),
+                        user.getAddress(),
+                        user.getEmail(),
+                        user.getPostal(),
+                        user.getIncome(),
+                        user.getEmployment(),
+                        user.getAccountType(),
+                        user.getPhone(),
+                        user.getCreationDate(),
+                        String.valueOf(user.getBalance()),
+                        joinedHistory
+                );
 
-            writer.write(line);
-            writer.newLine();
+                writer.write(line);
+                writer.newLine();
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
         }
-
-    } catch (IOException e) {
-        e.printStackTrace();
     }
-}
 
     @FXML
     public void loginAction(ActionEvent event) {
@@ -182,7 +184,7 @@ public class BankController {
         history.add(String.format("[%s] Account Opened (%s) | Initial Balance: P 0.00", timestamp, accountType));
 
         UserAccount newUser = new UserAccount(accNum, password, id, name,  dateOfBirth, address, email, postal, income, employment, accountType, phone, creationDate, 0.00, history);
-        
+
         registeredUsers.put(accNum, newUser);
         saveUsersToFile();
 
@@ -249,88 +251,88 @@ public class BankController {
     @FXML public void openViewBalance(ActionEvent e) { openStage("view_balance.fxml", "Balance Inquiry"); }
     @FXML public void openViewAccountDetails(ActionEvent e) { openStage("view_account_details.fxml", "Account Details"); }
     @FXML public void openViewHistory(ActionEvent e) { openStage("view_history.fxml", "Transaction History"); }
-   
+
     @FXML public void logoutAction(ActionEvent e) { currentLoggedInUser = ""; closeStage(e); openStage("login_view.fxml", "Home"); }
     @FXML public void cancelAction(ActionEvent e) { closeStage(e); openStage("login_view.fxml", "Home"); }
     @FXML public void cancelTransaction(ActionEvent e) { closeStage(e); }
     @FXML public void closeAction(ActionEvent e) { closeStage(e); }
     @FXML public void resetAction(ActionEvent e) { if (accountNumberField != null) accountNumberField.clear(); if (passwordField != null) passwordField.clear(); }
 
-   private void openStage(String fxmlFile, String title) {
-    try {
-        URL fileUrl = BankController.class.getResource(fxmlFile);
-        if (fileUrl == null) return;
+    private void openStage(String fxmlFile, String title) {
+        try {
+            URL fileUrl = BankController.class.getResource(fxmlFile);
+            if (fileUrl == null) return;
 
-        FXMLLoader loader = new FXMLLoader(fileUrl);
-        loader.setController(this);
-        Parent root = loader.load();
+            FXMLLoader loader = new FXMLLoader(fileUrl);
+            loader.setController(this);
+            Parent root = loader.load();
 
-        UserAccount user = registeredUsers.get(currentLoggedInUser);
+            UserAccount user = registeredUsers.get(currentLoggedInUser);
 
-        if (fxmlFile.equals("view_account_details.fxml") && user != null) {
+            if (fxmlFile.equals("view_account_details.fxml") && user != null) {
 
-            if (detailIdLabel != null)
-                detailIdLabel.setText("ID Number: " + user.getIdNumber());
+                if (detailIdLabel != null)
+                    detailIdLabel.setText("ID Number: " + user.getIdNumber());
 
-            if (detailNameLabel != null)
-                detailNameLabel.setText("Full Name: " + user.getFullName());
+                if (detailNameLabel != null)
+                    detailNameLabel.setText("Full Name: " + user.getFullName());
 
-            if (detailDobLabel != null)
-                detailDobLabel.setText("Date of Birth: " + user.getDateOfBirth());
+                if (detailDobLabel != null)
+                    detailDobLabel.setText("Date of Birth: " + user.getDateOfBirth());
 
-            if (detailAddressLabel != null)
-                detailAddressLabel.setText("Physical Address: " + user.getAddress());
+                if (detailAddressLabel != null)
+                    detailAddressLabel.setText("Physical Address: " + user.getAddress());
 
-            if (detailEmailLabel != null)
-                detailEmailLabel.setText("Email Address: " + user.getEmail());
+                if (detailEmailLabel != null)
+                    detailEmailLabel.setText("Email Address: " + user.getEmail());
 
-            if (detailPostalLabel != null)
-                detailPostalLabel.setText("Postal Address: " + user.getPostal());
+                if (detailPostalLabel != null)
+                    detailPostalLabel.setText("Postal Address: " + user.getPostal());
 
-            if (detailIncomeLabel != null)
-                detailIncomeLabel.setText("Source of Income: " + user.getIncome());
+                if (detailIncomeLabel != null)
+                    detailIncomeLabel.setText("Source of Income: " + user.getIncome());
 
-            if (detailEmploymentLabel != null)
-                detailEmploymentLabel.setText("Employment Details: " + user.getEmployment());
+                if (detailEmploymentLabel != null)
+                    detailEmploymentLabel.setText("Employment Details: " + user.getEmployment());
 
-            if (detailAccountTypeLabel != null)
-                detailAccountTypeLabel.setText("Account Type: " + user.getAccountType());
+                if (detailAccountTypeLabel != null)
+                    detailAccountTypeLabel.setText("Account Type: " + user.getAccountType());
 
-            if (detailPhoneLabel != null)
-                detailPhoneLabel.setText("Cellphone Number: " + user.getPhone());
-        }
-
-        if (fxmlFile.equals("view_balance.fxml")
-                && user != null
-                && balanceDisplayLabel != null) {
-
-            balanceDisplayLabel.setText(
-                    String.format("Current Balance: P %,.2f",
-                            user.getBalance()));
-        }
-
-        if (fxmlFile.equals("view_history.fxml")
-                && user != null
-                && historyTextArea != null) {
-
-            StringBuilder sb = new StringBuilder();
-
-            for (String record : user.getTransactionHistory()) {
-                sb.append(record).append("\n\n");
+                if (detailPhoneLabel != null)
+                    detailPhoneLabel.setText("Cellphone Number: " + user.getPhone());
             }
 
-            historyTextArea.setText(sb.toString());
+            if (fxmlFile.equals("view_balance.fxml")
+                    && user != null
+                    && balanceDisplayLabel != null) {
+
+                balanceDisplayLabel.setText(
+                        String.format("Current Balance: P %,.2f",
+                                user.getBalance()));
+            }
+
+            if (fxmlFile.equals("view_history.fxml")
+                    && user != null
+                    && historyTextArea != null) {
+
+                StringBuilder sb = new StringBuilder();
+
+                for (String record : user.getTransactionHistory()) {
+                    sb.append(record).append("\n\n");
+                }
+
+                historyTextArea.setText(sb.toString());
+            }
+
+            Stage stage = new Stage();
+            stage.setTitle(title);
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-
-        Stage stage = new Stage();
-        stage.setTitle(title);
-        stage.setScene(new Scene(root));
-        stage.show();
-
-    } catch (Exception e) {
-        e.printStackTrace();
     }
-}
 
     private void closeStage(ActionEvent event) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
