@@ -1,3 +1,5 @@
+package com.example.applebanksystem;
+
 public class Customer {
 
     private String idNumber;
