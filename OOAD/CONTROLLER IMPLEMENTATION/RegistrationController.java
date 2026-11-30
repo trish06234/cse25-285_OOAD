@@ -1,3 +1,5 @@
+package com.example.applebanksystem;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
@@ -16,50 +18,72 @@ public class RegistrationController {
     @FXML private TextField regPhoneField;
     @FXML private ComboBox<String> regAccountTypeCombo;
 
-@FXML
-public void continueAction(ActionEvent event) {
+    @FXML
+    public void continueAction(ActionEvent event) {
 
-    String idNumber = regIdField.getText().trim();
-    String fullName = regNameField.getText().trim();
-    String dob = regDobField.getText().trim();
-    String address = regAddressField.getText().trim();
-    String email = regEmailField.getText().trim();
-    String phone = regPhoneField.getText().trim();
+        String idNumber = regIdField.getText().trim();
+        String fullName = regNameField.getText().trim();
+        String dob = regDobField.getText().trim();
+        String address = regAddressField.getText().trim();
+        String email = regEmailField.getText().trim();
+        String postal = regPostalField.getText().trim();
+        String income = regIncomeField.getText().trim();
+        String employment = regEmploymentField.getText().trim();
+        String phone = regPhoneField.getText().trim();
 
-    if (idNumber.isEmpty() || fullName.isEmpty() || email.isEmpty()) {
+        if (idNumber.isEmpty() || fullName.isEmpty() || email.isEmpty()) {
 
-        System.out.println("Please fill all required fields.");
-        return;
-    }
+            System.out.println("Please fill all required fields.");
+            return;
+        }
 
-    CustomerController customerController = new CustomerController();
+        CustomerController customerController = new CustomerController();
 
-    Customer customer = customerController.registerCustomer(idNumber,fullName,dob,address,email,phone);
-
-    String accountType = regAccountTypeCombo.getValue();
-
-    Account account;
-
-    if (accountType.equals("Savings Account")) {
-
-        account = new SavingsAccount("ACC001",customer);
-
-    } else if (accountType.equals("Investment Account")) {
-
-        account = new InvestmentAccount("ACC001",customer
+        Customer customer = customerController.registerCustomer(
+                idNumber,
+                fullName,
+                dob,
+                address,
+                email,
+                postal,
+                income,
+                employment,
+                phone
         );
 
-    } else {
+        String accountType = regAccountTypeCombo.getValue();
+        String password = "1234";
+        Account account;
 
-        account = new ChequeAccount("ACC001",customer
-        );
+
+        if (accountType.equals("Savings Account")) {
+
+            account = new SavingsAccount("ACC001",password,customer
+            );
+
+        } else if (accountType.equals("Investment Account")) {
+
+            account = new InvestmentAccount(
+                    "ACC001",
+                    password,
+                    customer,
+                    500.00
+            );
+
+        } else {
+
+            account = new ChequeAccount(
+                    "ACC001",
+                    password,
+                    customer
+            );
+        }
+
+        System.out.println("Customer Registered");
+        System.out.println("Customer Name: " + customer.getFullName());
+
+        System.out.println("Account Number: " + account.getAccountNumber());
+
+        System.out.println("Account Type: " + accountType);
     }
-
-    System.out.println("Customer Registered");
-    System.out.println("Customer Name: " + customer.getFullName());
-
-    System.out.println("Account Number: " + account.getAccountNumber());
-
-    System.out.println("Account Type: " + accountType);
-}
 }
