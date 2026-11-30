@@ -244,9 +244,9 @@ public class AppleBankUIController {
             }
             initialBalance = dep.get();
         } else if ("Cheque Account".equalsIgnoreCase(accType)) {
-            initialBalance = 1000.0;
+            initialBalance = 0.0;
         } else {
-            initialBalance = 500.0;
+            initialBalance = 0.0;
         }
 
         String accNum = generateNineDigitAccountNumber();
