@@ -1,46 +1,40 @@
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
+import java.util.Map;
 
 public class LoginController {
 
-    @FXML
-    public void loginAction(ActionEvent event) {
-
-        try {
-            Parent root = FXMLLoader.load(getClass().getResource("login_form.fxml"));
-
-            Stage stage = new Stage();
-            stage.setTitle("Login");
-            stage.setScene(new Scene(root));
-            stage.show();
-
-        } catch (Exception e) {
-            e.printStackTrace();
+    public boolean register(Customer customer, UserAccount account) {
+        if (customer == null || account == null) {
+            return false;
         }
+        if (account.getAccountNumber() == null || !account.getAccountNumber().matches("\\d{9}")) {
+            return false;
+        }
+        if (account.getPassword() == null || account.getPassword().length() < 4) {
+            return false;
+        }
+        if ("Investment Account".equalsIgnoreCase(account.getAccountType()) && account.getBalance() < 500.0) {
+            return false;
+        }
+
+        CustomerDAO.saveCustomer(customer);
+        AccountDAO.saveAccount(account);
+
+        String entry = "Opened Account (" + account.getAccountType() + ") | Balance: P"
+                + String.format("%.2f", account.getBalance());
+        TransactionDAO.addTransaction(account.getAccountNumber(), entry);
+        account.getTransactionHistory().add(entry);
+        return true;
     }
 
-    @FXML
-    public void registerAction(ActionEvent event) {
-
-        try {
-            Parent root = FXMLLoader.load(getClass().getResource("register_individual.fxml"));
-
-            Stage stage = new Stage();
-            stage.setTitle("Register");
-            stage.setScene(new Scene(root));
-            stage.show();
-
-        } catch (Exception e) {
-            e.printStackTrace();
+    public UserAccount login(String accountNumber, String password) {
+        if (accountNumber == null || !accountNumber.matches("\\d{9}") || password == null) {
+            return null;
         }
-    }
-
-    @FXML
-    public void closeAction(ActionEvent event) {
-        System.exit(0);
+        Map<String, UserAccount> accounts = AccountDAO.loadAllAccounts();
+        UserAccount account = accounts.get(accountNumber.trim());
+        if (account != null && password.equals(account.getPassword())) {
+            return account;
+        }
+        return null;
     }
 }
