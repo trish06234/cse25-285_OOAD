@@ -16,16 +16,50 @@ public class RegistrationController {
     @FXML private TextField regPhoneField;
     @FXML private ComboBox<String> regAccountTypeCombo;
 
-    @FXML
-    public void continueAction(ActionEvent event) {
+@FXML
+public void continueAction(ActionEvent event) {
 
-        String id = regIdField.getText();
-        String name = regNameField.getText();
-        String dob = regDobField.getText();
-        String address = regAddressField.getText();
-        String email = regEmailField.getText();
+    String idNumber = regIdField.getText().trim();
+    String fullName = regNameField.getText().trim();
+    String dob = regDobField.getText().trim();
+    String address = regAddressField.getText().trim();
+    String email = regEmailField.getText().trim();
+    String phone = regPhoneField.getText().trim();
 
-        System.out.println("Customer Registered: " + name);
+    if (idNumber.isEmpty() || fullName.isEmpty() || email.isEmpty()) {
 
+        System.out.println("Please fill all required fields.");
+        return;
     }
+
+    CustomerController customerController = new CustomerController();
+
+    Customer customer = customerController.registerCustomer(idNumber,fullName,dob,address,email,phone);
+
+    String accountType = regAccountTypeCombo.getValue();
+
+    Account account;
+
+    if (accountType.equals("Savings Account")) {
+
+        account = new SavingsAccount("ACC001",customer);
+
+    } else if (accountType.equals("Investment Account")) {
+
+        account = new InvestmentAccount("ACC001",customer
+        );
+
+    } else {
+
+        account = new ChequeAccount("ACC001",customer
+        );
+    }
+
+    System.out.println("Customer Registered");
+    System.out.println("Customer Name: " + customer.getFullName());
+
+    System.out.println("Account Number: " + account.getAccountNumber());
+
+    System.out.println("Account Type: " + accountType);
+}
 }
